@@ -15,11 +15,14 @@ import { ThemeExplorerShowcase } from "../components/ThemeExplorerShowcase"
   <div class="space-y-12">
     <!-- 1. Interactive Theme Explorer -->
     <section id="theme-studio" class="space-y-4 scroll-mt-20">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
-          <span>870+ OKLCH Presets</span>
-          <span>&bull;</span>
-          <span>Live Preview</span>
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+            870+ OKLCH Presets • Live Preview
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            Curated from <a href="https://tweakcn.com" target="_blank" rel="noreferrer" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">tweakcn.com</a> by <a href="https://github.com/jnsahaj/tweakcn" target="_blank" rel="noreferrer" class="hover:underline">@jnsahaj</a>
+          </span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           Ethereal UI Themes
@@ -27,6 +30,9 @@ import { ThemeExplorerShowcase } from "../components/ThemeExplorerShowcase"
         <p class="max-w-3xl text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
           Click any theme preset below (or use the Theme Dropdown in the top navbar) to transform every component, agentic block, chart, and template across the documentation in real time. Copy the <code class="font-mono text-xs">:root</code> and <code class="font-mono text-xs">.dark</code> CSS variables directly into your project.
         </p>
+        <div class="rounded-xl border border-blue-500/20 bg-blue-50/50 p-3.5 text-xs text-blue-900 dark:border-blue-500/30 dark:bg-blue-950/20 dark:text-blue-200 leading-relaxed">
+          <strong>Community &amp; Open-Source Attribution:</strong> The 870+ color palettes in this directory are adapted and ported into native Tailwind CSS v4 OKLCH CSS variables from the open-source community at <a href="https://tweakcn.com" target="_blank" rel="noreferrer" class="underline font-semibold hover:text-blue-600 dark:hover:text-blue-300">tweakcn.com</a> created by <a href="https://github.com/jnsahaj" target="_blank" rel="noreferrer" class="underline font-semibold hover:text-blue-600 dark:hover:text-blue-300">Sahaj (@jnsahaj)</a>. All presets are freely available under open licenses for community use, CLI download, and direct CSS export.
+        </div>
       </div>
 
       <ThemeExplorerShowcase client:load />

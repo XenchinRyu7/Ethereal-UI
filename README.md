@@ -192,6 +192,16 @@ pnpm build
 
 ---
 
+## 🙏 Acknowledgements & Community Credits
+
+Ethereal UI proudly builds upon and draws inspiration from wonderful projects in the modern web community:
+- **[Radix UI](https://www.radix-ui.com/)**: Unstyled, accessible primitives powering component accessibility and keyboard navigation.
+- **[Tailwind CSS v4](https://tailwindcss.com/)**: High-performance CSS-first styling engine and `@theme inline` architecture.
+- **[tweakcn](https://tweakcn.com)**: Created by [Sahaj (@jnsahaj)](https://github.com/jnsahaj/tweakcn) — the 870+ color palettes featured in our Theme Explorer are adapted and ported from community presets on tweakcn into native OKLCH CSS variables.
+- **[Lucide Icons](https://lucide.dev/)**: Clean, consistent open-source vector icon family.
+
+---
+
 ## 📄 License
 
 Licensed under the **[MIT License](./LICENSE)** · Copyright © 2026 **[Saeful Rohman](https://saefulrohman.dev)**.
