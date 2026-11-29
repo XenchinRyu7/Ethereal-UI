@@ -20,14 +20,14 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
   <main>
   <!-- Hero + BoardUI Interactive Visual Bento Showcase + Statistical Blocks -->
   <section class="border-b border-zinc-200/80 py-12 sm:py-16 dark:border-zinc-800/80">
-    <div class="mx-auto max-w-[1400px] px-4 sm:px-6">
+    <div class="mx-auto w-full max-w-[2000px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
       <LandingBentoShowcase client:load />
     </div>
   </section>
 
   <!-- Full-Width Interactive Dashboard & Multi-Tab Playground -->
   <section class="border-b border-zinc-200/80 py-14 dark:border-zinc-800/80">
-    <div class="mx-auto max-w-[1400px] px-4 sm:px-6 space-y-6">
+    <div class="mx-auto w-full max-w-[2000px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 space-y-6">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
@@ -54,7 +54,7 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
 
   <!-- Base Components Overview Grid (37 Individual Components) -->
   <section class="border-b border-zinc-200/80 py-16 dark:border-zinc-800/80">
-    <div class="mx-auto max-w-[1400px] px-4 sm:px-6 space-y-8">
+    <div class="mx-auto w-full max-w-[2000px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 space-y-8">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
@@ -75,7 +75,7 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
         </a>
       </div>
 
-      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
         {
           PRIMITIVE_ITEMS.map((item) => (
             <a
@@ -110,7 +110,7 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
 
   <!-- Dashboard Blocks & Full Page Templates Overview -->
   <section class="py-16">
-    <div class="mx-auto max-w-[1400px] px-4 sm:px-6 space-y-12">
+    <div class="mx-auto w-full max-w-[2000px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 space-y-12">
       <!-- 6 Statistical Charts -->
       <div class="space-y-6">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -188,7 +188,7 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
           </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4">
           {
             BLOCK_ITEMS.map((item) => (
               <a
@@ -272,7 +272,7 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
   </main>
 
   <footer class="border-t border-zinc-200 py-8 dark:border-zinc-800">
-    <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 text-xs text-zinc-500 dark:text-zinc-400">
+    <div class="mx-auto flex w-full max-w-[2000px] flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8 xl:px-12 2xl:px-16 text-xs text-zinc-500 dark:text-zinc-400">
       <p>Built by Saeful Rohman (@saefulrdevs). Open-source MIT License.</p>
       <div class="flex flex-wrap items-center justify-center gap-5">
         <a href="/docs/introduction" class="hover:text-zinc-900 dark:hover:text-zinc-100">Docs</a>
