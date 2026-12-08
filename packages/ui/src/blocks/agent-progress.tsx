@@ -280,9 +280,9 @@ export const AgentProgressBlock = React.forwardRef<
         {...props}
       >
         {/* Header & Live Controls */}
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 {activeStep >= steps.length
                   ? "All agent steps completed"

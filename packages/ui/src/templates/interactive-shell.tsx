@@ -441,7 +441,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 </TabsContent>
 
                 <TabsContent value="apikeys" className="pt-4">
-                  <div className="rounded-xl border border-zinc-200 bg-white p-6 space-y-5 dark:border-zinc-800 dark:bg-zinc-900">
+                  <div className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 space-y-5 dark:border-zinc-800 dark:bg-zinc-900">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
                       <div>
                         <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -495,7 +495,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                               </span>
                               <Badge variant="default">{k.scope}</Badge>
                             </div>
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400 break-all">
                               {revealSecret
                                 ? k.token
                                 : `${k.token.slice(0, 8)}••••••••••••••••${k.token.slice(-4)}`}
@@ -544,7 +544,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
               />
 
               <div className="rounded-xl border border-zinc-200 bg-white p-5 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-800">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3 dark:border-zinc-800">
                   <div>
                     <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                       30-Day Cohort Retention Matrix
@@ -618,8 +618,8 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 subtitle="Analyze drop-off and conversion rates across your user onboarding lifecycle."
               />
 
-              <div className="rounded-xl border border-zinc-200 bg-white p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
+              <div className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-4 dark:border-zinc-800">
                   <div>
                     <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                       Product Activation Funnel
@@ -733,29 +733,31 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                           Signups
                         </div>
                       )}
-                      <div className="grid grid-cols-8 items-end gap-3 h-44">
-                        {points.map((pt) => (
-                          <div
-                            key={pt.label}
-                            onMouseEnter={() => setHoveredPoint(pt)}
-                            onMouseLeave={() => setHoveredPoint(null)}
-                            className="group flex flex-col items-center gap-2 h-full justify-end cursor-pointer"
-                          >
-                            <div className="w-full flex items-end justify-center gap-1.5 h-full">
-                              <div
-                                style={{ height: `${pt.revenue}%` }}
-                                className="w-full max-w-[18px] rounded-t-md bg-blue-600 transition-all duration-300 group-hover:bg-blue-500 group-hover:scale-y-105"
-                              />
-                              <div
-                                style={{ height: `${pt.signups}%` }}
-                                className="w-full max-w-[14px] rounded-t-md bg-zinc-200 transition-all duration-300 dark:bg-zinc-700 group-hover:bg-zinc-300 dark:group-hover:bg-zinc-600"
-                              />
+                      <div className="overflow-x-auto pb-1">
+                        <div className="grid min-w-[340px] grid-cols-8 items-end gap-2 sm:gap-3 h-44">
+                          {points.map((pt) => (
+                            <div
+                              key={pt.label}
+                              onMouseEnter={() => setHoveredPoint(pt)}
+                              onMouseLeave={() => setHoveredPoint(null)}
+                              className="group flex flex-col items-center gap-2 h-full justify-end cursor-pointer"
+                            >
+                              <div className="w-full flex items-end justify-center gap-1 sm:gap-1.5 h-full">
+                                <div
+                                  style={{ height: `${pt.revenue}%` }}
+                                  className="w-full max-w-[18px] rounded-t-md bg-blue-600 transition-all duration-300 group-hover:bg-blue-500 group-hover:scale-y-105"
+                                />
+                                <div
+                                  style={{ height: `${pt.signups}%` }}
+                                  className="w-full max-w-[14px] rounded-t-md bg-zinc-200 transition-all duration-300 dark:bg-zinc-700 group-hover:bg-zinc-300 dark:group-hover:bg-zinc-600"
+                                />
+                              </div>
+                              <span className="whitespace-nowrap text-[10px] text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
+                                {pt.label}
+                              </span>
                             </div>
-                            <span className="text-[10px] text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
-                              {pt.label}
-                            </span>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}

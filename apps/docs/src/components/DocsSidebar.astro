@@ -1,5 +1,7 @@
 ---
 import { NavbarSearchModal } from "./NavbarSearchModal"
+import { LanguageToggle } from "./LanguageToggle"
+import { ThemeToggle } from "./ThemeToggle"
 import { getRegistryByCategory } from "../data/registry-catalog"
 
 const pathname = Astro.url.pathname
@@ -18,7 +20,7 @@ const templates = getRegistryByCategory("templates")
 <aside
   id="docs-sidebar-drawer"
   transition:persist="docs-sidebar"
-  class="fixed inset-y-0 left-0 z-50 w-[276px] -translate-x-full transition-transform duration-200 ease-out lg:static lg:z-auto lg:w-[248px] lg:translate-x-0 shrink-0 lg:sticky lg:top-3 lg:h-[calc(100vh-1.5rem)] flex flex-col lg:rounded-2xl border-r lg:border border-sidebar-border bg-sidebar text-sidebar-foreground p-3 select-none shadow-2xl lg:shadow-none"
+  class="fixed inset-y-0 left-0 z-50 w-[min(276px,85vw)] -translate-x-full transition-transform duration-200 ease-out lg:z-auto lg:w-[248px] lg:translate-x-0 shrink-0 lg:sticky lg:top-3 lg:h-[calc(100vh-1.5rem)] flex flex-col lg:rounded-2xl border-r lg:border border-sidebar-border bg-sidebar text-sidebar-foreground p-3 select-none shadow-2xl lg:shadow-none"
 >
   <!-- Brand Header -->
   <div class="flex items-center justify-between px-1.5 pt-1 pb-3">
@@ -49,8 +51,18 @@ const templates = getRegistryByCategory("templates")
   </div>
 
   <!-- Quick Search Input (⌘K) -->
-  <div class="px-1 pb-3">
+  <div class="px-1 pb-3 space-y-2">
     <NavbarSearchModal client:load />
+    <div class="flex md:hidden flex-col gap-2 rounded-xl border border-sidebar-border/70 bg-sidebar-accent/40 p-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-medium text-sidebar-foreground/70">Theme</span>
+        <ThemeToggle client:load mode="preset-only" />
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-medium text-sidebar-foreground/70" data-i18n="common.language">Language</span>
+        <LanguageToggle client:load />
+      </div>
+    </div>
   </div>
 
   <!-- Scrollable Tree Navigation -->
@@ -296,6 +308,36 @@ const templates = getRegistryByCategory("templates")
             </span>
           </a>
         </li>
+        <li class="relative pl-3 md:hidden">
+          <span class="absolute left-0 top-1/2 w-2 -translate-y-1/2 border-t border-sidebar-border/60"></span>
+          <a
+            href="/blog"
+            data-active={pathname.startsWith("/blog") ? "true" : undefined}
+            class:list={[
+              "flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-colors",
+              pathname.startsWith("/blog")
+                ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold shadow-2xs"
+                : "text-sidebar-foreground/75 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground",
+            ]}
+          >
+            <span class="truncate">Blog</span>
+          </a>
+        </li>
+        <li class="relative pl-3 md:hidden">
+          <span class="absolute left-0 top-1/2 w-2 -translate-y-1/2 border-t border-sidebar-border/60"></span>
+          <a
+            href="/community"
+            data-active={pathname.startsWith("/community") ? "true" : undefined}
+            class:list={[
+              "flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-colors",
+              pathname.startsWith("/community")
+                ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold shadow-2xs"
+                : "text-sidebar-foreground/75 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground",
+            ]}
+          >
+            <span class="truncate">Community</span>
+          </a>
+        </li>
       </ul>
     </div>
   </div>
@@ -329,24 +371,32 @@ const templates = getRegistryByCategory("templates")
 
   <script is:inline>
     (function () {
-      const container = document.getElementById("docs-sidebar-scroll")
-      const drawer = document.getElementById("docs-sidebar-drawer")
-      const backdrop = document.getElementById("docs-sidebar-backdrop")
-      const closeBtn = document.getElementById("docs-sidebar-close-btn")
+      function getDrawerEls() {
+        return {
+          container: document.getElementById("docs-sidebar-scroll"),
+          drawer: document.getElementById("docs-sidebar-drawer"),
+          backdrop: document.getElementById("docs-sidebar-backdrop"),
+          closeBtn: document.getElementById("docs-sidebar-close-btn"),
+        }
+      }
 
       function openDrawer() {
+        const { drawer, backdrop } = getDrawerEls()
         if (!drawer || !backdrop) return
         drawer.classList.remove("-translate-x-full")
         backdrop.classList.remove("hidden")
+        document.body.style.overflow = "hidden"
       }
 
       function closeDrawer() {
-        if (!drawer || !backdrop) return
-        drawer.classList.add("-translate-x-full")
-        backdrop.classList.add("hidden")
+        const { drawer, backdrop } = getDrawerEls()
+        if (drawer) drawer.classList.add("-translate-x-full")
+        if (backdrop) backdrop.classList.add("hidden")
+        document.body.style.overflow = ""
       }
 
       function syncActiveSidebarLink() {
+        const { container } = getDrawerEls()
         const currentPath = window.location.pathname.replace(/\/+$/, "") || "/"
         const links = document.querySelectorAll("#docs-sidebar-scroll a")
         links.forEach((link) => {
@@ -391,25 +441,36 @@ const templates = getRegistryByCategory("templates")
       }
 
       function initDrawerTriggers() {
+        const { container, closeBtn, backdrop } = getDrawerEls()
         const openBtn = document.getElementById("docs-mobile-menu-btn")
-        if (openBtn) {
-          openBtn.removeEventListener("click", openDrawer)
+        if (openBtn && openBtn.dataset.drawerBound !== "true") {
+          openBtn.dataset.drawerBound = "true"
           openBtn.addEventListener("click", openDrawer)
+        }
+        if (closeBtn && closeBtn.dataset.drawerBound !== "true") {
+          closeBtn.dataset.drawerBound = "true"
+          closeBtn.addEventListener("click", closeDrawer)
+        }
+        if (backdrop && backdrop.dataset.drawerBound !== "true") {
+          backdrop.dataset.drawerBound = "true"
+          backdrop.addEventListener("click", closeDrawer)
+        }
+        if (container && container.dataset.drawerBound !== "true") {
+          container.dataset.drawerBound = "true"
+          container.addEventListener("click", function (e) {
+            if (e.target && e.target.closest("a") && window.innerWidth < 1024) {
+              closeDrawer()
+            }
+          })
         }
       }
 
-      if (container) {
-        container.addEventListener("click", function (e) {
-          if (e.target && e.target.closest("a") && window.innerWidth < 1024) {
-            closeDrawer()
-          }
-        })
-      }
-
-      if (closeBtn) closeBtn.addEventListener("click", closeDrawer)
-      if (backdrop) backdrop.addEventListener("click", closeDrawer)
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeDrawer()
+      })
 
       document.addEventListener("astro:page-load", function () {
+        closeDrawer()
         syncActiveSidebarLink()
         initDrawerTriggers()
       })

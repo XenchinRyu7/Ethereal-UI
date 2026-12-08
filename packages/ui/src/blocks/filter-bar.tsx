@@ -62,13 +62,13 @@ export const AdvancedFilterBar: React.FC<AdvancedFilterBarProps> = ({
       )}
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-1 items-center gap-2.5">
+        <div className="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-2.5 min-w-0">
           <Input
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
             placeholder="Search customers, emails, or invoices..."
             leftIcon={<Search className="h-3.5 w-3.5" />}
-            className="max-w-md"
+            className="w-full sm:max-w-md min-w-0"
           />
           <Button
             variant="outline"

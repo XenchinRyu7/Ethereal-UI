@@ -88,19 +88,24 @@ export const LandingBentoShowcase: React.FC = () => {
     <div className="space-y-16">
       {/* 1. Hero Action & Interactive CLI + Live Theme Preset Bar */}
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center space-y-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200/90 bg-zinc-50/90 px-3.5 py-1.5 text-xs font-medium text-zinc-700 shadow-2xs backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300">
-          <Badge variant="blue" className="rounded-full px-2 py-0.5 text-[10px] font-semibold">
+        <div className="inline-flex max-w-full items-center gap-1.5 sm:gap-2 rounded-full border border-zinc-200/90 bg-zinc-50/90 px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-zinc-700 shadow-2xs backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300">
+          <Badge variant="blue" className="rounded-full px-2 py-0.5 text-[10px] font-semibold shrink-0">
             <Sparkles className="h-2.5 w-2.5" /> v1.0.0
           </Badge>
-          <span>
+          <span className="truncate sm:hidden">
+            {lang === "id"
+              ? "43 Komponen • 20 Blok • 870+ Tema"
+              : "43 Components • 20 Blocks • 870+ Themes"}
+          </span>
+          <span className="hidden sm:inline">
             {lang === "id"
               ? "43 Komponen, 20 Blok Enterprise & Agen AI, 870+ Tema"
               : "43 Components, 20 Agentic & Enterprise Blocks, 870+ Themes"}
           </span>
-          <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
+          <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-zinc-400 shrink-0" />
         </div>
 
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-900 sm:text-6xl leading-[1.06] dark:text-zinc-100">
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl leading-[1.08] dark:text-zinc-100">
           {lang === "id"
             ? "Komponen agen cerdas, blok analitik & dashboard SaaS modern."
             : "Agentic components, statistical blocks & SaaS dashboards."}
@@ -143,14 +148,14 @@ export const LandingBentoShowcase: React.FC = () => {
               setCopiedInstall(true)
               setTimeout(() => setCopiedInstall(false), 1800)
             }}
-            className="inline-flex h-10 items-center gap-2.5 rounded-xl border border-zinc-200/90 bg-zinc-50 px-3.5 font-mono text-xs text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-zinc-700 cursor-pointer"
+            className="inline-flex h-10 max-w-full items-center gap-2.5 rounded-xl border border-zinc-200/90 bg-zinc-50 px-3.5 font-mono text-[11px] sm:text-xs text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-zinc-700 cursor-pointer"
           >
-            <Terminal className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-            <span>npx @etherealui/cli@latest init</span>
+            <Terminal className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
+            <span className="truncate">npx @etherealui/cli@latest init</span>
             {copiedInstall ? (
-              <Check className="h-3.5 w-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
             ) : (
-              <Copy className="h-3.5 w-3.5 text-zinc-400" />
+              <Copy className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
             )}
           </button>
         </div>
@@ -386,8 +391,8 @@ export const LandingBentoShowcase: React.FC = () => {
 
         {/* Card 5: Health & CircularProgress Ring Widgets */}
         <div className="group flex flex-col justify-between rounded-3xl border border-zinc-200/90 bg-zinc-50/50 p-3 transition-all duration-200 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/90 dark:bg-zinc-900/40 dark:hover:border-zinc-700">
-          <div className="relative h-52 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950 grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/60 p-2.5 flex flex-col items-center justify-between dark:border-zinc-800/80 dark:bg-zinc-900/50">
+          <div className="relative min-h-52 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950 grid grid-cols-2 gap-2.5">
+            <div className="min-w-0 rounded-xl border border-zinc-100 bg-zinc-50/60 p-2.5 flex flex-col items-center justify-between dark:border-zinc-800/80 dark:bg-zinc-900/50">
               <div className="w-full flex items-center justify-between text-[10px]">
                 <span className="font-semibold text-zinc-800 dark:text-zinc-200">Excellent</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-mono">+4.2%</span>
@@ -409,7 +414,7 @@ export const LandingBentoShowcase: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/60 p-2.5 flex flex-col justify-between dark:border-zinc-800/80 dark:bg-zinc-900/50">
+            <div className="min-w-0 rounded-xl border border-zinc-100 bg-zinc-50/60 p-2.5 flex flex-col justify-between dark:border-zinc-800/80 dark:bg-zinc-900/50">
               <div>
                 <p className="text-[10px] text-zinc-400">Important alerts</p>
                 <p className="text-xs font-bold text-zinc-900 dark:text-white">
@@ -548,26 +553,26 @@ export const LandingBentoShowcase: React.FC = () => {
 
         {/* Card 7: Contributor Profile & Heatmap Matrix */}
         <div className="group flex flex-col justify-between rounded-3xl border border-zinc-200/90 bg-zinc-50/50 p-3 transition-all duration-200 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/90 dark:bg-zinc-900/40 dark:hover:border-zinc-700">
-          <div className="relative h-52 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+          <div className="relative min-h-52 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                   Saeful Rohman
                 </p>
                 <a
                   href="https://github.com/XenchinRyu7"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[10px] text-zinc-400 hover:text-blue-600 hover:underline"
+                  className="block truncate text-[10px] text-zinc-400 hover:text-blue-600 hover:underline"
                 >
-                  @XenchinRyu7 • Founder & Lead Maintainer
+                  @XenchinRyu7 • Founder &amp; Lead Maintainer
                 </a>
               </div>
               <a
                 href="https://github.com/XenchinRyu7"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-6 items-center justify-center rounded-lg border border-zinc-200 bg-white px-2.5 text-[11px] font-medium text-zinc-900 shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                className="inline-flex h-6 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white px-2.5 text-[11px] font-medium text-zinc-900 shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
               >
                 Follow
               </a>
@@ -866,7 +871,7 @@ export const LandingBentoShowcase: React.FC = () => {
       </div>
 
       {/* 3. Dedicated Interactive Statistical Block Section */}
-      <div className="rounded-3xl border border-zinc-200/90 bg-zinc-50/60 p-5 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/40">
+      <div className="rounded-3xl border border-zinc-200/90 bg-zinc-50/60 p-4 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/40">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-zinc-200 dark:border-zinc-800">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
@@ -1037,7 +1042,7 @@ export const LandingBentoShowcase: React.FC = () => {
       </div>
 
       {/* 4. Dedicated Interactive AI, Agentic & Kanban Blocks Showcase */}
-      <div className="rounded-3xl border border-zinc-200/90 bg-zinc-50/60 p-5 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/40 space-y-6">
+      <div className="rounded-3xl border border-zinc-200/90 bg-zinc-50/60 p-4 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/40 space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 pb-6 dark:border-zinc-800">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">

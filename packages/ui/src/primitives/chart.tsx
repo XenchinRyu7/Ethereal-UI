@@ -307,17 +307,17 @@ export const BarStatisticChart: React.FC<BarStatisticChartProps> = ({
         className
       )}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Activity className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <Activity className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
             {title}
           </h3>
           <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
             {subtitle}
           </p>
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-zinc-500">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500">
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-xs bg-blue-600" />
             Enterprise
@@ -329,7 +329,7 @@ export const BarStatisticChart: React.FC<BarStatisticChartProps> = ({
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-6 items-end gap-3 h-44 pt-6 px-2">
+      <div className="mt-6 grid grid-cols-6 items-end gap-1.5 sm:gap-3 h-44 pt-6 px-1 sm:px-2">
         {data.map((d, idx) => {
           const isHovered = activeIdx === idx
           return (
@@ -798,7 +798,7 @@ export const HeatmapStatisticChart: React.FC<{
         </span>
       </div>
 
-      <div className="mt-5 grid grid-cols-16 gap-1.5">
+      <div className="mt-5 grid grid-cols-8 sm:grid-cols-16 gap-1 sm:gap-1.5">
         {HEATMAP_DATA.map((lvl, idx) => (
           <button
             key={idx}

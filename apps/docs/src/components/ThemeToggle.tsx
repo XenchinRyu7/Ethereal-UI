@@ -1,4 +1,5 @@
 import * as React from "react"
+import { createPortal } from "react-dom"
 import {
   Moon,
   Sun,
@@ -36,7 +37,11 @@ const QUICK_TAGS = [
   "neon",
 ]
 
-export const ThemeToggle: React.FC = () => {
+export interface ThemeToggleProps {
+  mode?: "full" | "dark-only" | "preset-only"
+}
+
+export const ThemeToggle: React.FC<ThemeToggleProps> = ({ mode = "full" }) => {
   const [dark, setDark] = React.useState(false)
   const [activeFileName, setActiveFileName] = React.useState("default")
   const [themes, setThemes] = React.useState<ThemeManifestItem[]>([])
@@ -47,6 +52,7 @@ export const ThemeToggle: React.FC = () => {
   const [copiedCss, setCopiedCss] = React.useState(false)
 
   const containerRef = React.useRef<HTMLDivElement>(null)
+  const panelRef = React.useRef<HTMLDivElement>(null)
   const searchInputRef = React.useRef<HTMLInputElement>(null)
 
   React.useEffect(() => {
@@ -82,9 +88,11 @@ export const ThemeToggle: React.FC = () => {
   React.useEffect(() => {
     if (!open) return
     const handleOutsideClick = (event: MouseEvent) => {
+      const target = event.target as Node
       if (
         containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
+        !containerRef.current.contains(target) &&
+        (!panelRef.current || !panelRef.current.contains(target))
       ) {
         setOpen(false)
       }
@@ -205,18 +213,29 @@ export const ThemeToggle: React.FC = () => {
 
   const renderDropdownPanel = () => {
     if (!open) return null
-    return (
+    const usePortalModal = mode === "preset-only" && typeof document !== "undefined"
+
+    const content = (
       <>
-        {/* Mobile Backdrop (< sm) */}
+        {/* Mobile Backdrop (< sm, or always in preset-only modal mode) */}
         <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs sm:hidden"
+          className={
+            usePortalModal
+              ? "fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs"
+              : "fixed inset-0 z-40 bg-black/40 backdrop-blur-xs sm:hidden"
+          }
           onClick={() => setOpen(false)}
           aria-hidden="true"
         />
 
         {/* Dropdown Panel (Responsive: centered modal on mobile, anchored popover on tablet/desktop) */}
         <div
-          className="fixed inset-x-3 top-14 sm:top-auto sm:inset-auto z-50 mx-auto w-auto max-w-[390px] sm:max-w-none sm:w-[380px] sm:absolute sm:top-full sm:right-0 sm:mt-2 overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-2xl flex flex-col max-h-[calc(100vh-5rem)] sm:max-h-[540px]"
+          ref={panelRef}
+          className={
+            usePortalModal
+              ? "fixed inset-x-3 top-14 z-[75] mx-auto w-auto max-w-[390px] overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-2xl flex flex-col max-h-[calc(100vh-5rem)]"
+              : "fixed inset-x-3 top-14 sm:top-auto sm:inset-auto z-50 mx-auto w-auto max-w-[390px] sm:max-w-none sm:w-[380px] sm:absolute sm:top-full sm:right-0 sm:mt-2 overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-2xl flex flex-col max-h-[calc(100vh-5rem)] sm:max-h-[540px]"
+          }
         >
           {/* Top Header & Quick Actions */}
           <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5">
@@ -455,6 +474,26 @@ export const ThemeToggle: React.FC = () => {
         </div>
       </>
     )
+
+    if (usePortalModal) {
+      return createPortal(content, document.body)
+    }
+
+    return content
+  }
+
+  if (mode === "dark-only") {
+    return (
+      <button
+        type="button"
+        onClick={toggleDark}
+        aria-label="Toggle light or dark theme"
+        title={dark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+        className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:bg-accent cursor-pointer shrink-0"
+      >
+        {dark ? <Sun className="h-4 w-4 text-amber-500" /> : <Moon className="h-4 w-4" />}
+      </button>
+    )
   }
 
   return (
@@ -468,7 +507,7 @@ export const ThemeToggle: React.FC = () => {
         className="inline-flex h-8 items-center gap-1.5 sm:gap-2 rounded-lg border border-border bg-card px-2 sm:px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
       >
         <span
-          className="inline-flex items-center gap-0.5 rounded border border-black/10 p-0.5 dark:border-white/15"
+          className="inline-flex items-center gap-0.5 rounded border border-black/10 p-0.5 dark:border-white/15 shrink-0"
           style={{ backgroundColor: activePalette.background }}
         >
           <span
@@ -484,22 +523,30 @@ export const ThemeToggle: React.FC = () => {
             style={{ backgroundColor: activePalette.card }}
           />
         </span>
-        <span className="hidden md:inline max-w-[100px] lg:max-w-[120px] truncate text-[11px] lg:text-xs">
+        <span
+          className={
+            mode === "preset-only"
+              ? "max-w-[120px] truncate text-[11px]"
+              : "hidden md:inline max-w-[100px] lg:max-w-[120px] truncate text-[11px] lg:text-xs"
+          }
+        >
           {activeThemeObj.name}
         </span>
         <ChevronDown className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-muted-foreground shrink-0" />
       </button>
 
       {/* Light / Dark Mode Button */}
-      <button
-        type="button"
-        onClick={toggleDark}
-        aria-label="Toggle light or dark theme"
-        title={dark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground cursor-pointer shrink-0"
-      >
-        {dark ? <Sun className="h-4 w-4 text-amber-500" /> : <Moon className="h-4 w-4" />}
-      </button>
+      {mode !== "preset-only" && (
+        <button
+          type="button"
+          onClick={toggleDark}
+          aria-label="Toggle light or dark theme"
+          title={dark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground cursor-pointer shrink-0"
+        >
+          {dark ? <Sun className="h-4 w-4 text-amber-500" /> : <Moon className="h-4 w-4" />}
+        </button>
+      )}
 
       {renderDropdownPanel()}
     </div>

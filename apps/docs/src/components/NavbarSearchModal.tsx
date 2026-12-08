@@ -3,7 +3,13 @@ import { Search, Layers, Box, LayoutTemplate, BookOpen } from "lucide-react"
 import { CommandPalette, type CommandItem } from "@etherealui/react"
 import { REGISTRY_ITEMS } from "../data/registry-catalog"
 
-export const NavbarSearchModal: React.FC = () => {
+export interface NavbarSearchModalProps {
+  compactMobile?: boolean
+}
+
+export const NavbarSearchModal: React.FC<NavbarSearchModalProps> = ({
+  compactMobile = false,
+}) => {
   const [open, setOpen] = React.useState(false)
 
   const items: CommandItem[] = React.useMemo(() => {
@@ -83,13 +89,26 @@ export const NavbarSearchModal: React.FC = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full items-center justify-between rounded-xl border border-sidebar-border bg-sidebar-accent/50 px-3 text-xs text-sidebar-foreground/75 transition-colors hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
+        aria-label="Quick Search"
+        className={
+          compactMobile
+            ? "flex h-8 w-8 sm:h-9 sm:w-full items-center justify-center sm:justify-between rounded-xl border border-sidebar-border bg-sidebar-accent/50 sm:px-3 text-xs text-sidebar-foreground/75 transition-colors hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer shrink-0"
+            : "flex h-9 w-full items-center justify-between rounded-xl border border-sidebar-border bg-sidebar-accent/50 px-3 text-xs text-sidebar-foreground/75 transition-colors hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground cursor-pointer"
+        }
       >
         <span className="flex items-center gap-2 truncate">
           <Search className="h-3.5 w-3.5 text-sidebar-foreground/60 shrink-0" />
-          <span className="truncate">Quick Search</span>
+          <span className={compactMobile ? "hidden sm:inline truncate" : "truncate"}>
+            Quick Search
+          </span>
         </span>
-        <kbd className="rounded border border-sidebar-border bg-sidebar px-1.5 py-0.5 font-mono text-[10px] font-medium text-sidebar-foreground/80 shrink-0">
+        <kbd
+          className={
+            compactMobile
+              ? "hidden sm:inline-block rounded border border-sidebar-border bg-sidebar px-1.5 py-0.5 font-mono text-[10px] font-medium text-sidebar-foreground/80 shrink-0"
+              : "rounded border border-sidebar-border bg-sidebar px-1.5 py-0.5 font-mono text-[10px] font-medium text-sidebar-foreground/80 shrink-0"
+          }
+        >
           ⌘K
         </kbd>
       </button>

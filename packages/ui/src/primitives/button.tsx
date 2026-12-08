@@ -141,7 +141,7 @@ const ToggleGroup: React.FC<ToggleGroupProps> = ({
     <div
       role="group"
       className={cn(
-        "inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-100/80 dark:border-zinc-800 dark:bg-zinc-900 p-0.5 gap-0.5",
+        "inline-flex max-w-full items-center overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100/80 dark:border-zinc-800 dark:bg-zinc-900 p-0.5 gap-0.5",
         className
       )}
     >
@@ -153,7 +153,7 @@ const ToggleGroup: React.FC<ToggleGroupProps> = ({
             type="button"
             onClick={() => onValueChange(item.value)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-md font-medium transition-all cursor-pointer",
+              "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-md font-medium transition-all cursor-pointer",
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-xs",
               active
                 ? "bg-white text-zinc-900 shadow-2xs dark:bg-zinc-800 dark:text-zinc-100"

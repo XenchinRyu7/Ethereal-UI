@@ -1,4 +1,5 @@
 import * as React from "react"
+import { cn } from "@etherealui/react"
 import { getStoredLanguage, setLanguage, type Language } from "../i18n/store"
 
 export interface LanguageToggleProps {
@@ -34,7 +35,7 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
   // Prevent hydration mismatch
   if (!mounted) {
     return (
-      <div className={`inline-flex h-8 items-center rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-0.5 text-xs dark:border-zinc-800 dark:bg-zinc-900 shadow-2xs ${className}`}>
+      <div className={cn("inline-flex h-8 items-center rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-0.5 text-xs dark:border-zinc-800 dark:bg-zinc-900 shadow-2xs", className)}>
         <span className="px-2 py-0.5 rounded-lg text-[11px] font-semibold text-zinc-500">ID</span>
         <span className="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100">EN</span>
       </div>
@@ -45,7 +46,7 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
     <div
       role="group"
       aria-label="Language switcher"
-      className={`inline-flex h-8 items-center rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-0.5 text-xs font-semibold dark:border-zinc-800 dark:bg-zinc-900 shadow-2xs select-none ${className}`}
+      className={cn("inline-flex h-8 items-center rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-0.5 text-xs font-semibold dark:border-zinc-800 dark:bg-zinc-900 shadow-2xs select-none", className)}
     >
       <button
         type="button"

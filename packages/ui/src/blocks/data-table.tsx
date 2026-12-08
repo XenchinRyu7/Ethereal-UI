@@ -182,14 +182,14 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
             className="w-full sm:w-64"
           />
 
-          <div className="flex items-center rounded-lg border border-zinc-200 bg-zinc-100/70 p-0.5 text-xs dark:border-zinc-800 dark:bg-zinc-800/60">
+          <div className="flex max-w-full items-center overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100/70 p-0.5 text-xs dark:border-zinc-800 dark:bg-zinc-800/60">
             {(["all", "active", "trialing", "past_due"] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
                 className={cn(
-                  "rounded-md px-2.5 py-1 capitalize transition-colors cursor-pointer",
+                  "shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 capitalize transition-colors cursor-pointer",
                   statusFilter === st
                     ? "bg-white text-zinc-900 font-medium shadow-2xs dark:bg-zinc-900 dark:text-white"
                     : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"

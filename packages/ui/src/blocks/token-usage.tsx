@@ -147,15 +147,15 @@ export const TokenUsageBlock = React.forwardRef<
         {/* 1. Context Window Multi-Segment Section */}
         {variant !== "limits-only" && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   Context window
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
                   {usedTokensLabel} / {totalContextLabel}{" "}
                   <strong className="text-zinc-900 dark:text-white">
@@ -210,7 +210,7 @@ export const TokenUsageBlock = React.forwardRef<
                     setActiveSegmentId(activeSegmentId === seg.id ? null : seg.id)
                   }
                   className={cn(
-                    "rounded-xl border p-2 text-left transition-colors cursor-pointer",
+                    "min-w-0 rounded-xl border p-2 text-left transition-colors cursor-pointer",
                     activeSegmentId === seg.id
                       ? "border-blue-500/40 bg-blue-50/70 text-zinc-900 dark:border-blue-500/40 dark:bg-blue-500/15 dark:text-white"
                       : "border-zinc-200/80 bg-zinc-50/60 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:bg-zinc-800"
@@ -240,7 +240,7 @@ export const TokenUsageBlock = React.forwardRef<
                 "border-t border-zinc-200/80 pt-4 dark:border-zinc-800"
             )}
           >
-            <div className="flex items-center justify-between text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
               <span className="flex items-center gap-1.5">
                 <Zap className="h-3.5 w-3.5 text-amber-500" />
                 <span>{planName}</span>
@@ -253,7 +253,7 @@ export const TokenUsageBlock = React.forwardRef<
             <div className="space-y-3">
               {quotas.map((quota) => (
                 <div key={quota.id} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">
                       {quota.label}
                     </span>

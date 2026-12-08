@@ -313,7 +313,7 @@ export const ThemeExplorerShowcase: React.FC = () => {
                   setSortBy(e.target.value as "popular" | "newest" | "name")
                 }
                 aria-label="Sort themes"
-                className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 cursor-pointer"
+                className="w-full sm:w-auto rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 focus:border-blue-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 cursor-pointer"
               >
                 <option value="popular">Most Popular</option>
                 <option value="newest">Newest Added</option>
@@ -651,17 +651,17 @@ export const ThemeExplorerShowcase: React.FC = () => {
             className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
-              <div>
-                <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 px-4 sm:px-5 py-4 dark:border-zinc-800">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
                   {inspectingTheme.name} — CSS Variables
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 break-words">
                   Paste into your <code className="font-mono">globals.css</code>{" "}
                   or download <code className="font-mono">/themes/{inspectingTheme.fileName}</code>
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 {inspectingTheme.fileName !== "default" && (
                   <a
                     href={`/themes/${encodeURIComponent(inspectingTheme.fileName)}`}

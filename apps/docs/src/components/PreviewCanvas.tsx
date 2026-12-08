@@ -2387,13 +2387,13 @@ export const PreviewCanvas: React.FC<PreviewBoxProps & { title?: string; descrip
       {tab === "preview" ? (
         <div
           className={cn(
-            "w-full rounded-2xl border border-border bg-card/60 overflow-hidden shadow-2xs",
+            "w-full rounded-2xl border border-border bg-card/60 shadow-2xs",
             slug === "executive-analytics" ||
               slug === "control-tower" ||
               slug === "workspace-settings" ||
               slug.startsWith("template")
-              ? "p-0"
-              : "flex min-h-[240px] sm:min-h-[260px] items-center justify-center p-3.5 sm:p-8 overflow-x-auto"
+              ? "overflow-hidden p-0"
+              : "flex min-h-[240px] sm:min-h-[260px] items-center justify-center-safe p-3.5 sm:p-8 overflow-x-auto"
           )}
         >
           <LiveDemoRenderer slug={slug} sectionId={sectionId} />
@@ -2544,7 +2544,7 @@ export const BoardUIDocPage: React.FC<BoardUIDocPageProps> = ({
                   )}
                 </button>
               </div>
-              <div className="bg-white px-4 py-3.5 font-mono text-xs dark:bg-zinc-950">
+              <div className="overflow-x-auto bg-white px-4 py-3.5 font-mono text-xs whitespace-nowrap dark:bg-zinc-950">
                 <span className="text-rose-500 dark:text-rose-400">
                   {pkgManager === "npm" ? "npx" : `${pkgManager} dlx`}
                 </span>{" "}
@@ -2562,7 +2562,7 @@ export const BoardUIDocPage: React.FC<BoardUIDocPageProps> = ({
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               1. Install <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] text-blue-600 dark:bg-zinc-800 dark:text-blue-400">@etherealui/react</code> from NPM or copy the component usage below into your project:
             </p>
-            <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white px-4 py-3 font-mono text-xs dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white px-4 py-3 font-mono text-xs whitespace-nowrap dark:border-zinc-800 dark:bg-zinc-950">
               <span className="text-rose-500 dark:text-rose-400">pnpm</span>{" "}
               <span className="text-zinc-700 dark:text-zinc-300">add</span>{" "}
               <span className="text-blue-600 dark:text-sky-400 font-medium">

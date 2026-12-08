@@ -377,8 +377,8 @@ export const KanbanBoardBlock = React.forwardRef<
         {/* Top Kanban Header, Search, Category Filter & Modal Trigger */}
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between border-b border-zinc-200/80 pb-4 dark:border-zinc-800">
           <div>
-            <div className="flex items-center gap-2">
-              <FolderKanban className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <div className="flex flex-wrap items-center gap-2">
+              <FolderKanban className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
               <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
                 {title ||
                   (variant === "agent-queue"
@@ -401,7 +401,7 @@ export const KanbanBoardBlock = React.forwardRef<
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search tasks..."
               leftIcon={<Search className="h-3.5 w-3.5" />}
-              className="h-8 w-40 sm:w-48 text-xs"
+              className="h-8 w-full sm:w-48 text-xs"
             />
 
             <ToggleGroup
@@ -667,7 +667,7 @@ export const KanbanBoardBlock = React.forwardRef<
                             size="icon-xs"
                             onClick={() => handleDeleteTask(task.id)}
                             aria-label={`Delete ${task.code}`}
-                            className="opacity-0 group-hover:opacity-100 h-5 w-5 text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400"
+                            className="sm:opacity-0 sm:group-hover:opacity-100 h-5 w-5 text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400"
                           >
                             <Trash2 className="h-3 w-3" />
                           </Button>

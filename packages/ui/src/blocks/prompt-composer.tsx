@@ -325,12 +325,12 @@ export const PromptComposerBlock = React.forwardRef<
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Global Select Primitive for AI Model Switching */}
             <Select value={activeModelId} onValueChange={handleModelSelect}>
               <SelectTrigger
                 aria-label="Select AI Model"
-                className="h-7 w-auto min-w-[168px] rounded-lg px-2.5 py-1 text-[11px] font-medium"
+                className="h-7 w-auto min-w-[140px] sm:min-w-[168px] rounded-lg px-2.5 py-1 text-[11px] font-medium"
               >
                 <div className="flex items-center gap-1.5 truncate">
                   <Cpu className="h-3 w-3 text-blue-600 dark:text-blue-400 shrink-0" />
