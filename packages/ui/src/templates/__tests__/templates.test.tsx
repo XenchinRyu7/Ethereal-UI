@@ -27,15 +27,17 @@ describe("SaaS Templates — full-page composition & interactions", () => {
     })
   })
 
-  it("FintechTradingDeskTemplate renders desk charts, ledger, and switches market pairs", async () => {
+  it("FintechTradingDeskTemplate switches markets, places a Market Long order, and updates Open Positions", async () => {
     const user = userEvent.setup()
     render(<FintechTradingDeskTemplate />)
 
-    expect(screen.getByText("Institutional Trading & Treasury Desk")).toBeInTheDocument()
     expect(screen.getByText("BTC/USDT Perpetual")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /Open Positions \(2\)/i })).toBeInTheDocument()
 
     await user.click(screen.getByRole("button", { name: "ETH/USDT" }))
     expect(screen.getByText("ETH/USDT Perpetual")).toBeInTheDocument()
-    expect(screen.getByText("$29.7M")).toBeInTheDocument()
+
+    await user.click(screen.getByRole("button", { name: /Buy \/ Long ETH \(Market\)/i }))
+    expect(screen.getByRole("button", { name: /Open Positions \(3\)/i })).toBeInTheDocument()
   })
 })
