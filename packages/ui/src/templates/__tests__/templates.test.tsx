@@ -14,18 +14,15 @@ describe("SaaS Templates — full-page composition & interactions", () => {
 
     expect(screen.getByText("Edge Rate Limiter Middleware")).toBeInTheDocument()
 
-    // Switch to Agent Fleet view and deploy a new agent
     await user.click(screen.getByRole("button", { name: /Agent Fleet/i }))
     expect(screen.getByText("Autonomous Agent Fleet")).toBeInTheDocument()
 
-    // Switch to Usage & API Keys view and create a key
     await user.click(screen.getByRole("button", { name: /Usage & API Keys/i }))
     const keyInput = screen.getByPlaceholderText(/Key label/i)
     await user.type(keyInput, "Staging Bot")
     await user.click(screen.getByRole("button", { name: /Create Key/i }))
     expect(screen.getByText("Staging Bot")).toBeInTheDocument()
 
-    // Start a new chat and send a prompt
     await user.click(screen.getByRole("button", { name: /New Chat/i }))
     expect(screen.getByText("What are we building today?")).toBeInTheDocument()
 
@@ -39,13 +36,20 @@ describe("SaaS Templates — full-page composition & interactions", () => {
     })
   })
 
-  it("FintechTradingDeskTemplate switches markets, places a Market Long order, and updates Open Positions", async () => {
+  it("FintechTradingDeskTemplate supports Markets screener, Wallet deposit, and live Market Long orders", async () => {
     const user = userEvent.setup()
     render(<FintechTradingDeskTemplate />)
 
     expect(screen.getByText("BTC/USDT Perpetual")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: /Open Positions \(2\)/i })).toBeInTheDocument()
 
+    // Navigate to Portfolio & Wallet and simulate a deposit
+    await user.click(screen.getByRole("button", { name: /Portfolio & Wallet/i }))
+    await user.click(screen.getByRole("button", { name: /Deposit \+\$10,000/i }))
+    expect(screen.getByText(/Deposited \$10,000 USDT/i)).toBeInTheDocument()
+
+    // Switch back to Trade Terminal, pick ETH/USDT, and place a Market Long order
+    await user.click(screen.getByRole("button", { name: /Trade Terminal/i }))
     await user.click(screen.getByRole("button", { name: "ETH/USDT" }))
     expect(screen.getByText("ETH/USDT Perpetual")).toBeInTheDocument()
 
