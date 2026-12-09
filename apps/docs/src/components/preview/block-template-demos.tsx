@@ -33,6 +33,7 @@ import {
   ExecutiveAnalyticsTemplate,
   ControlTowerTemplate,
   WorkspaceSettingsTemplate,
+  AiAgentWorkspaceTemplate,
 } from "@etherealui/react"
 import { ControlledPromptComposerDemo, InteractiveNotificationCenterDemo } from "./interactive-demos"
 
@@ -399,6 +400,9 @@ export function renderBlockOrTemplateDemo(
 
     case "workspace-settings":
       return <WorkspaceSettingsTemplate />
+
+    case "ai-agent-workspace":
+      return <AiAgentWorkspaceTemplate />
     default:
       return null
   }
