@@ -2705,7 +2705,7 @@ export default function WorkspaceSettingsPage() {
       "Interactive SVG Area & Line velocity chart with timeframe switching (7D / 30D / 90D), gradient fill, comparison line, and live hover crosshair.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/area-chart.tsx",
     code: `import { AreaStatisticChart } from "@etherealui/react"
 
 export function AreaChartDemo() {
@@ -2729,7 +2729,7 @@ export function AreaChartDemo() {
       "Dual-series comparative bar chart for cohort conversion, monthly revenue, and quota benchmarks with hover value tooltips.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/bar-chart.tsx",
     code: `import { BarStatisticChart } from "@etherealui/react"
 
 export function BarChartDemo() {
@@ -2751,7 +2751,7 @@ export function BarChartDemo() {
       "Multi-series telemetry line chart for tracking P95/P50 API latency, request throughput, and time-series benchmarks.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/line-chart.tsx",
     code: `import { LineStatisticChart } from "@etherealui/react"
 
 export function LineChartDemo() {
@@ -2773,7 +2773,7 @@ export function LineChartDemo() {
       "Multi-segment SVG ring chart with interactive segment highlighting, dynamic center total, and breakdown legend.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/donut-chart.tsx",
     code: `import { DonutStatisticChart } from "@etherealui/react"
 
 export function DonutChartDemo() {
@@ -2792,7 +2792,7 @@ export function DonutChartDemo() {
       "Concentric multi-ring KPI health score gauge for SLA uptime, cache efficiency, and quota completion.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/radial-chart.tsx",
     code: `import { RadialStatisticChart } from "@etherealui/react"
 
 export function RadialChartDemo() {
@@ -2814,7 +2814,7 @@ export function RadialChartDemo() {
       "64-day contribution and production deployment intensity matrix with interactive cell hover inspection.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/heatmap-chart.tsx",
     code: `import { HeatmapStatisticChart } from "@etherealui/react"
 
 export function HeatmapChartDemo() {
@@ -2836,7 +2836,7 @@ export function HeatmapChartDemo() {
       "Interactive financial candlestick OHLC chart with bullish/bearish candle wicks, volume bars, timeframe switching, and hover price readout.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/candlestick-chart.tsx",
     code: `import { CandlestickStatisticChart, DEFAULT_TIMEFRAME_CANDLESTICKS } from "@etherealui/react"
 
 export function CandlestickChartDemo() {
@@ -2860,7 +2860,7 @@ export function CandlestickChartDemo() {
       "Order book market depth chart visualizing cumulative Bid vs Ask volume curves, center market spread, and hover liquidity inspection.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/depth-chart.tsx",
     code: `import { DepthStatisticChart } from "@etherealui/react"
 
 export function DepthChartDemo() {
@@ -2884,7 +2884,7 @@ export function DepthChartDemo() {
       "Multivariate spider/polar chart for comparative AI foundation model benchmarking, security postures, and engineering skill matrices.",
     isNew: true,
     dependencies: [],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/radar-chart.tsx",
     code: `import { RadarStatisticChart } from "@etherealui/react"
 
 export function RadarChartDemo() {
@@ -2906,7 +2906,7 @@ export function RadarChartDemo() {
       "Multi-stage horizontal conversion funnel tracking visitor drop-off percentages, pipeline ARR values, and overall win rates.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/funnel-chart.tsx",
     code: `import { FunnelStatisticChart } from "@etherealui/react"
 
 export function FunnelChartDemo() {
@@ -2928,7 +2928,7 @@ export function FunnelChartDemo() {
       "Semi-circular speedometer gauge with animated needle indicator, color threshold zones (Safe, Elevated, Critical), and workload index.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/gauge-chart.tsx",
     code: `import { GaugeStatisticChart } from "@etherealui/react"
 
 export function GaugeChartDemo() {
@@ -2952,7 +2952,7 @@ export function GaugeChartDemo() {
       "Hierarchical proportional tile chart mapping cloud infrastructure compute, database, and lakehouse monthly spend.",
     isNew: true,
     dependencies: ["lucide-react"],
-    sourceFile: "packages/ui/src/primitives/chart.tsx",
+    sourceFile: "packages/ui/src/charts/treemap-chart.tsx",
     code: `import { TreemapStatisticChart } from "@etherealui/react"
 
 export function TreemapChartDemo() {

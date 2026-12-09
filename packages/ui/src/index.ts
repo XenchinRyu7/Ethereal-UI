@@ -201,7 +201,7 @@ export {
   type GaugeStatisticChartProps,
   type TreemapItem,
   type TreemapStatisticChartProps,
-} from "./primitives/chart"
+} from "./charts"
 export { Timeline, TimelineItem, type TimelineEventItem, type TimelineItemStatus, type TimelineItemProps, type TimelineProps } from "./primitives/timeline"
 export { Stepper, type StepperStepItem, type StepperProps } from "./primitives/stepper"
 export { NumberInput, type NumberInputProps } from "./primitives/number-input"
