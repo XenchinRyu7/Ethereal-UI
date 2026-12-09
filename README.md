@@ -12,11 +12,12 @@
   [![Build Status](https://img.shields.io/github/actions/workflow/status/XenchinRyu7/Ethereal-UI/release.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=Build%20%26%20Release)](https://github.com/XenchinRyu7/Ethereal-UI/actions)
 
   <p align="center">
-    <a href="https://ethereal-ui.saefulrohman.dev"><strong>Explore Documentation</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/components/avatar"><strong>37+ Primitives</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/charts/area-chart"><strong>Statistical Charts</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/blocks/sidebar"><strong>Enterprise Blocks</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/templates/executive-analytics"><strong>SaaS Templates</strong></a>
+    <a href="https://ethereal-ui.saefulrohman.dev"><strong>Explore Documentation (EN &amp; ID)</strong></a> ·
+    <a href="https://ethereal-ui.saefulrohman.dev/components"><strong>58+ Primitives</strong></a> ·
+    <a href="https://ethereal-ui.saefulrohman.dev/charts"><strong>12 Statistical Charts</strong></a> ·
+    <a href="https://ethereal-ui.saefulrohman.dev/blocks"><strong>22+ Enterprise &amp; AI Blocks</strong></a> ·
+    <a href="https://ethereal-ui.saefulrohman.dev/templates"><strong>SaaS Templates</strong></a> ·
+    <a href="https://ethereal-ui.saefulrohman.dev/themes"><strong>870+ Themes</strong></a>
   </p>
 </div>
 
@@ -24,19 +25,23 @@
 
 ## ✨ Vision & Differentiator
 
-Most modern UI ecosystems lock their most valuable **Application Shells**, **Multi-Metric Analytics Grids**, **Data Tables with Slide-Over Drawers**, and **RBAC Settings Views** behind $299+ commercial paywalls.
+Most modern UI ecosystems lock their most valuable **Application Shells**, **Multi-Metric Analytics Grids**, **Data Tables with Slide-Over Drawers**, **AI Agent Workflows**, and **RBAC Settings Views** behind $299+ commercial paywalls.
 
 **Ethereal UI (`@etherealui/react`)** is built to democratize enterprise interface engineering:
 
-- **100% Free & Open-Source Enterprise Blocks**: Every primitive, statistical SVG chart, complex data table, filter bar, and full-page SaaS template is completely free under the [MIT License](./LICENSE).
-- **Dark-First Aesthetics with Seamless Light/Dark Parity**: Engineered with high-contrast Zinc surfaces (`#09090b`), crisp `1px` structural borders, and semantic CSS variables that adapt effortlessly between Light Mode and Dark Mode.
+- **100% Free & Open-Source Enterprise Blocks**: Every primitive, zero-dependency SVG chart, complex data table, AI/Agentic block, FinTech/HRMS workflow, and full-page SaaS template is completely free under the [MIT License](./LICENSE).
+- **Balanced High-Contrast Light & Dark Mode**: Engineered with crisp `1px` structural borders, high-contrast outlines, and semantic OKLCH CSS variables that look equally sharp in both Light Mode and Dark Mode.
+- **870+ Community OKLCH Theme Presets**: Browse, live-preview, and install 870+ color palettes directly from the [Theme Explorer](https://ethereal-ui.saefulrohman.dev/themes) or via `npx @etherealui/cli@latest theme add <slug>`.
 - **Tailwind CSS v4 Native**: Zero legacy `tailwind.config.js` overhead—powered by `@import "tailwindcss";` and native `@theme` tokens.
 - **Headless WAI-ARIA Accessibility**: Built on top of **Radix UI Primitives** and **Class Variance Authority (CVA)** with full keyboard navigation and strict TypeScript types.
-- **Dual Consumption Workflow**: Install `@etherealui/react` directly from NPM **or** copy source code into your project via our `shadcn`-compatible JSON Registry (`/registry/[slug].json`).
+- **Dual Consumption Workflow**: Install `@etherealui/react` directly from NPM **or** copy source code into your project via `@etherealui/cli` and our `shadcn`-compatible JSON Registry (`/registry/[slug].json`).
+- **Bilingual Documentation (`EN | ID`)**: Full core guides available in both English and Indonesian with a live language switcher.
 
 ---
 
 ## 📦 Installation
+
+### Option 1: Install via NPM (`@etherealui/react`)
 
 Install `@etherealui/react` and its peer utilities using your preferred package manager:
 
@@ -56,6 +61,21 @@ Import the Ethereal UI stylesheet in your application's root CSS or entry file:
 ```css
 @import "tailwindcss";
 @import "@etherealui/react/styles.css";
+```
+
+### Option 2: Copy Source via CLI (`@etherealui/cli`)
+
+Prefer owning the source code directly in your repository? Use the official CLI to scaffold components, blocks, and OKLCH themes:
+
+```bash
+# Initialize config & cn() utility
+npx @etherealui/cli@latest init
+
+# Add primitives, charts, or enterprise blocks
+npx @etherealui/cli@latest add button data-table candlestick-chart ai-chat-thread
+
+# Install any of the 870+ OKLCH theme presets
+npx @etherealui/cli@latest theme add cyberpunk
 ```
 
 ---
@@ -135,10 +155,10 @@ export default function ExecutiveDashboard() {
 
 | Category | Count | Included Components & Blocks |
 | :--- | :---: | :--- |
-| **Base Primitives** | **37** | `Accordion`, `Announcement`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `ButtonGroup`, `Carousel`, `Checkbox`, `Chip`, `CloseButton`, `ColorPicker`, `Combobox`, `CommandPalette`, `ContextMenuBox`, `DateCalendar`, `DateRangePicker`, `Dialog`, `Divider`, `Drawer`, `DropdownMenu`, `FileDropzone`, `IconButton`, `Input`, `Modal`, `Pagination`, `Popover`, `Progress`, `RadioGroup`, `Select`, `Skeleton`, `Slider`, `Switch`, `Table`, `Tabs`, `Textarea`, `ToastCard`, `Tooltip` |
-| **Statistical Charts** | **6** | `AreaStatisticChart`, `BarStatisticChart`, `LineStatisticChart`, `DonutStatisticChart`, `RadialStatisticChart`, `HeatmapStatisticChart` |
-| **Enterprise Blocks** | **10** | `AppShell`, `SidebarShell`, `HeaderNavbar`, `PageHeaderBar`, `StatCard` (`StatMetricCard`), `ProgressMetricCard`, `MultiMetricGrid`, `EnterpriseDataTable`, `AdvancedFilterBar`, `UserProfileFormBlock`, `TeamRbacTableBlock`, `SecurityPasswordFormBlock`, `BillingPlanCardBlock` |
-| **SaaS Templates** | **3** | `ExecutiveAnalyticsTemplate`, `ControlTowerTemplate`, `WorkspaceSettingsTemplate` |
+| **Base Primitives** | **58** | `Accordion`, `Alert`, `AlertDialog`, `Announcement`, `AspectRatio`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `ButtonGroup`, `Calendar`, `Card`, `Carousel`, `Checkbox`, `Chip`, `CloseButton`, `Collapsible`, `ColorPicker`, `Combobox`, `CommandPalette`, `ContextMenuBox`, `CopyButton`, `DateCalendar`, `DatePicker`, `DateRangePicker`, `DescriptionList`, `Dialog`, `Divider`, `Drawer`, `DropdownMenu`, `EmptyState`, `FileDropzone`, `FormField`, `HoverCard`, `IconButton`, `Input`, `Kbd`, `Modal`, `NumberInput`, `OtpInput`, `Pagination`, `PasswordInput`, `Popover`, `Progress`, `RadioGroup`, `Rating`, `SegmentedControl`, `Select`, `Sheet`, `Skeleton`, `Slider`, `Spinner`, `Stepper`, `Switch`, `Table`, `Tabs`, `TagInput`, `Textarea`, `Timeline`, `ToastCard`, `Tooltip` |
+| **Statistical Charts** | **12** | `AreaStatisticChart`, `BarStatisticChart`, `LineStatisticChart`, `DonutStatisticChart`, `RadialStatisticChart`, `HeatmapStatisticChart`, `CandlestickChart`, `DepthChart`, `RadarChart`, `FunnelChart`, `GaugeChart`, `TreemapChart` |
+| **Enterprise & AI Blocks** | **22** | `AppShell`, `SidebarShell`, `HeaderNavbar`, `PageHeaderBar`, `StatCard`, `ProgressMetricCard`, `MultiMetricGrid`, `EnterpriseDataTable`, `AdvancedFilterBar`, `UserProfileFormBlock`, `TeamRbacTableBlock`, `SecurityPasswordFormBlock`, `BillingPlanCardBlock`, `LoginForm`, `PromptComposer`, `AiChatThread`, `AgentProgress`, `TokenUsage`, `KanbanBoard`, `ApprovalWorkflow`, `TransactionLedger`, `OrgDirectory`, `EventScheduler`, `SystemHealth`, `NotificationCenter` |
+| **SaaS Templates** | **3+** | `ExecutiveAnalyticsTemplate`, `ControlTowerTemplate`, `WorkspaceSettingsTemplate` (plus `InteractiveShell`) |
 
 ---
 
@@ -152,9 +172,12 @@ ethereal-ui/
 ├── .github/workflows/          # GitHub Actions CI/CD (release.yml & deploy-docs.yml)
 ├── .husky/                     # Pre-commit quality gate (ESLint + tsc + Astro build)
 ├── apps/
-│   └── docs/                   # Astro v5 Documentation & Playground (hosted at ethereal-ui.saefulrohman.dev)
+│   └── docs/                   # Astro v5 Bilingual Documentation, Registry & Theme Explorer
 ├── packages/
-│   └── ui/                     # @etherealui/react source, Tailwind v4 tokens & tsup bundler
+│   ├── ui/                     # @etherealui/react source, Tailwind v4 tokens & tsup bundler
+│   └── cli/                    # @etherealui/cli scaffolding & theme installer
+├── scripts/                    # Theme sync & build automation scripts
+├── ETHEREAL_AGENT_GUIDE.md     # AI agent reference & component usage guide
 ├── CONTRIBUTING.md             # Contributor setup, coding standards & PR workflow
 ├── FUNDING.md                  # Open-source sponsorship & enterprise support guide
 ├── LICENSE                     # MIT License (Copyright © 2026 Saeful Rohman)
@@ -174,7 +197,7 @@ pnpm dev
 # Run ESLint & strict TypeScript typechecking across workspaces
 pnpm lint
 
-# Build @etherealui/react (CJS, ESM, DTS) and 66 static documentation routes
+# Build @etherealui/react, @etherealui/cli, and static documentation routes
 pnpm build
 ```
 

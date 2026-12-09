@@ -13,7 +13,7 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
 
 <BaseLayout
   title="Ethereal UI — Modern React Components, Agentic Blocks, Statistical Charts & SaaS Templates"
-  description="Open-source React UI library featuring 43 accessible Radix primitives, 20 AI/Agentic & Core Banking/HRMS enterprise blocks, 6 SVG charts, and SaaS dashboard templates for Tailwind CSS v4."
+  description={`Open-source React UI library featuring ${PRIMITIVE_ITEMS.length} accessible Radix primitives, ${BLOCK_ITEMS.length} AI/Agentic & Core Banking/HRMS enterprise blocks, ${CHART_ITEMS.length} zero-dependency SVG charts, and SaaS dashboard templates for Tailwind CSS v4.`}
 >
   <LandingNav />
 
@@ -111,7 +111,7 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
   <!-- Dashboard Blocks & Full Page Templates Overview -->
   <section class="py-16">
     <div class="mx-auto w-full max-w-[2000px] px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 space-y-12">
-      <!-- 6 Statistical Charts -->
+      <!-- Statistical Charts -->
       <div class="space-y-6">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -119,10 +119,10 @@ const TEMPLATE_ITEMS = getRegistryByCategory("templates")
               Statistical Charts
             </span>
             <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-              6 Interactive Statistical Charts
+              {CHART_ITEMS.length} Interactive Statistical Charts
             </h2>
             <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              Zero-dependency SVG charts for Area velocity, Dual-Series Bar, Telemetry Line, Donut breakdown, Radial SLA rings, and Activity Heatmaps.
+              Zero-dependency SVG charts for Area, Bar, Line, Donut, Radial, Heatmap, Candlestick, Depth, Radar, Funnel, Gauge, and Treemap visualizations.
             </p>
           </div>
           <a

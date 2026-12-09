@@ -55,9 +55,19 @@ export default function Dashboard() {
 
 ---
 
+## ✨ Highlights
+
+- **58+ Accessible Primitives** built on Radix UI & CVA with balanced high-contrast Light & Dark mode
+- **12 Zero-Dependency SVG Charts** including Area, Bar, Line, Donut, Radial, Heatmap, Candlestick, Depth, Radar, Funnel, Gauge, and Treemap
+- **22+ Enterprise & AI Blocks** covering App Shells, Data Tables, AI Chat & Agent Progress, FinTech Ledgers, and HRMS Workflows
+- **870+ OKLCH Theme Presets** ready to install via [`@etherealui/cli`](https://www.npmjs.com/package/@etherealui/cli)
+
+---
+
 ## 🔗 Links
 
-- **Official Documentation**: [https://ethereal-ui.saefulrohman.dev](https://ethereal-ui.saefulrohman.dev)
+- **Official Documentation (EN & ID)**: [https://ethereal-ui.saefulrohman.dev](https://ethereal-ui.saefulrohman.dev)
+- **CLI Package**: [`@etherealui/cli`](https://www.npmjs.com/package/@etherealui/cli)
 - **GitHub Repository**: [https://github.com/XenchinRyu7/Ethereal-UI](https://github.com/XenchinRyu7/Ethereal-UI)
 - **Author**: [Saeful Rohman (`saefulrohman.dev`)](https://saefulrohman.dev)
 

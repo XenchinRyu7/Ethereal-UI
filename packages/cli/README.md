@@ -14,7 +14,7 @@ npx @etherealui/cli@latest init
 ### 2. Add Components, Charts, or Enterprise Blocks
 ```bash
 npx @etherealui/cli@latest add avatar button stat-card
-npx @etherealui/cli@latest add area-chart data-table --overwrite
+npx @etherealui/cli@latest add candlestick-chart ai-chat-thread data-table --overwrite
 ```
 
 ### 3. Download OKLCH Theme Presets (870+ Community Themes)
@@ -24,7 +24,7 @@ npx @etherealui/cli@latest theme add light-green zen-inspired-theme
 npx @etherealui/cli@latest theme list neon
 ```
 
-### 4. List All 56+ Registry Items
+### 4. List All 95+ Registry Items
 ```bash
 npx @etherealui/cli@latest list
 ```
