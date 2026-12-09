@@ -1,0 +1,77 @@
+name: Scheduled PR Auto-Merge
+
+on:
+  schedule:
+    # Runs daily at 02:00 UTC (09:00 WIB)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge-scheduled-prs:
+    name: Merge Due Scheduled PRs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check and merge eligible PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node <<'EOF'
+          const { execFileSync } = require("node:child_process");
+
+          const raw = execFileSync(
+            "gh",
+            [
+              "pr",
+              "list",
+              "--base",
+              "main",
+              "--state",
+              "open",
+              "--json",
+              "number,title,headRefName,body,isDraft",
+            ],
+            { encoding: "utf8" }
+          );
+
+          const prs = JSON.parse(raw)
+            .filter((pr) => !pr.isDraft && pr.headRefName.startsWith("scheduled/"))
+            .sort((a, b) => a.number - b.number);
+
+          if (prs.length === 0) {
+            console.log("No open scheduled/* PRs found.");
+            process.exit(0);
+          }
+
+          const now = Date.now();
+          for (const pr of prs) {
+            const match = (pr.body || "").match(/<!--\s*merge-after:\s*([^\s]+)\s*-->/i);
+            if (!match) {
+              console.log(`Skipping PR #${pr.number} (${pr.title}): no merge-after timestamp.`);
+              continue;
+            }
+
+            const targetTime = Date.parse(match[1]);
+            if (Number.isNaN(targetTime)) {
+              console.log(`Skipping PR #${pr.number}: invalid timestamp "${match[1]}".`);
+              continue;
+            }
+
+            if (now < targetTime) {
+              console.log(
+                `PR #${pr.number} (${pr.title}) not due yet (scheduled for ${new Date(targetTime).toISOString()}).`
+              );
+              continue;
+            }
+
+            console.log(`Merging PR #${pr.number} (${pr.title})...`);
+            execFileSync(
+              "gh",
+              ["pr", "merge", String(pr.number), "--merge", "--delete-branch"],
+              { stdio: "inherit" }
+            );
+          }
+          EOF
