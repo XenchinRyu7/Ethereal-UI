@@ -142,6 +142,7 @@ const SOURCE_FILE_MAP: Record<string, string> = {
   "control-tower": "templates/control-tower.tsx",
   "workspace-settings": "templates/workspace-settings.tsx",
   "ai-agent-workspace": "templates/ai-agent-workspace.tsx",
+  "fintech-trading-desk": "templates/fintech-trading-desk.tsx",
 }
 
 const CN_HELPER_SOURCE = `import { clsx, type ClassValue } from "clsx"

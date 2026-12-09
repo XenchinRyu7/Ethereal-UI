@@ -2709,6 +2709,23 @@ export default function AiAgentWorkspacePage() {
 }`,
     sections: [],
   },
+  {
+    slug: "fintech-trading-desk",
+    title: "Fintech Trading & Treasury Desk",
+    category: "templates",
+    subcategory: "Templates",
+    description:
+      "Institutional trading and treasury desk combining multi-timeframe Candlestick OHLCV, order-book Depth chart, and real-time settlement ledger.",
+    isNew: true,
+    dependencies: ["lucide-react"],
+    sourceFile: "packages/ui/src/templates/fintech-trading-desk.tsx",
+    code: `import { FintechTradingDeskTemplate } from "@etherealui/react"
+
+export default function FintechTradingDeskPage() {
+  return <FintechTradingDeskTemplate />
+}`,
+    sections: [],
+  },
 
   // ============================================================================
   // CHARTS (Dedicated Statistical Charts category in Sidebar)
