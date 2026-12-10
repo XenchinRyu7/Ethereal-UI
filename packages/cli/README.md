@@ -24,7 +24,18 @@ npx @etherealui/cli@latest theme add light-green zen-inspired-theme
 npx @etherealui/cli@latest theme list neon
 ```
 
-### 4. List All 95+ Registry Items
+### 4. Check & Update Installed Components
+```bash
+# Compare all local components against the latest registry
+npx @etherealui/cli@latest diff
+npx @etherealui/cli@latest diff button --verbose
+
+# Update specific or all outdated components
+npx @etherealui/cli@latest update button data-table
+npx @etherealui/cli@latest update --all
+```
+
+### 5. List All 97+ Registry Items
 ```bash
 npx @etherealui/cli@latest list
 ```
