@@ -2692,6 +2692,23 @@ export default function WorkspaceSettingsPage() {
 }`,
     sections: [],
   },
+  {
+    slug: "ai-agent-workspace",
+    title: "AI Agent Command Center",
+    category: "templates",
+    subcategory: "Templates",
+    description:
+      "Full-page AI Agent workspace uniting streaming chat threads, prompt composer, live agent execution trace, and token quota telemetry.",
+    isNew: true,
+    dependencies: ["lucide-react"],
+    sourceFile: "packages/ui/src/templates/ai-agent-workspace.tsx",
+    code: `import { AiAgentWorkspaceTemplate } from "@etherealui/react"
+
+export default function AiAgentWorkspacePage() {
+  return <AiAgentWorkspaceTemplate />
+}`,
+    sections: [],
+  },
 
   // ============================================================================
   // CHARTS (Dedicated Statistical Charts category in Sidebar)

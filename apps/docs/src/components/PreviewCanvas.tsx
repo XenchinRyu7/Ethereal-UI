@@ -184,6 +184,7 @@ export const PreviewCanvas: React.FC<PreviewBoxProps & { title?: string; descrip
             slug === "executive-analytics" ||
               slug === "control-tower" ||
               slug === "workspace-settings" ||
+              slug === "ai-agent-workspace" ||
               slug.startsWith("template")
               ? "overflow-hidden p-0"
               : "flex min-h-[240px] sm:min-h-[260px] items-center justify-center-safe p-3.5 sm:p-8 overflow-x-auto"
