@@ -35,6 +35,7 @@ import {
   WorkspaceSettingsTemplate,
   AiAgentWorkspaceTemplate,
   FintechTradingDeskTemplate,
+  CrmPipelineTemplate,
 } from "@etherealui/react"
 import { ControlledPromptComposerDemo, InteractiveNotificationCenterDemo } from "./interactive-demos"
 
@@ -407,6 +408,9 @@ export function renderBlockOrTemplateDemo(
 
     case "fintech-trading-desk":
       return <FintechTradingDeskTemplate />
+
+    case "crm-pipeline":
+      return <CrmPipelineTemplate />
     default:
       return null
   }
