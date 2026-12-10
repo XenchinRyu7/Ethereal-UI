@@ -1,6 +1,7 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro"
 import { BoardUIDocPage } from "../../components/PreviewCanvas"
+import { hasPlayground } from "../../components/playground/specs"
 import { getRegistryByCategory } from "../../data/registry-catalog"
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ const { item } = Astro.props
 
 const toc = [
   { id: "preview", label: "Preview" },
+  ...(hasPlayground(item.slug) ? [{ id: "playground", label: "Playground" }] : []),
   { id: "installation", label: "Installation" },
   ...(item.sections || []).map((s) => ({ id: s.id, label: s.title })),
 ]

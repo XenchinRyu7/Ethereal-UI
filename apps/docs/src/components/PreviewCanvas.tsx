@@ -6,6 +6,7 @@ import {
 import type { RegistryVariantSection } from "../data/registry-catalog"
 import { LiveDemoRenderer } from "./preview/live-demo-renderer"
 import { SyntaxHighlightedCodeBox } from "./preview/syntax-highlighter"
+import { PropsPlayground } from "./playground/PropsPlayground"
 
 export { LiveDemoRenderer, SyntaxHighlightedCodeBox }
 
@@ -247,6 +248,9 @@ export const BoardUIDocPage: React.FC<BoardUIDocPageProps> = ({
       <section id="preview" className="scroll-mt-20">
         <PreviewCanvas slug={slug} code={code} showCopyPage={true} />
       </section>
+
+      {/* 1b. Interactive Props Playground (when configured for this component) */}
+      <PropsPlayground slug={slug} />
 
       {/* 2. Installation Section (Exact BoardUI style) */}
       <section id="installation" className="space-y-4 scroll-mt-20">
