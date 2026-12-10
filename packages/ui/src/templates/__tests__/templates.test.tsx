@@ -4,6 +4,7 @@ import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import {
   AiAgentWorkspaceTemplate,
+  CrmPipelineTemplate,
   FintechTradingDeskTemplate,
 } from "../../index"
 
@@ -55,5 +56,23 @@ describe("SaaS Templates — full-page composition & interactions", () => {
 
     await user.click(screen.getByRole("button", { name: /Buy \/ Long ETH \(Market\)/i }))
     expect(screen.getByRole("button", { name: /Open Positions \(3\)/i })).toBeInTheDocument()
+  })
+
+  it("CrmPipelineTemplate adds a new deal and switches across Contacts and Forecast views", async () => {
+    const user = userEvent.setup()
+    render(<CrmPipelineTemplate />)
+
+    expect(screen.getByText("Sales Deal Pipeline")).toBeInTheDocument()
+
+    await user.type(screen.getByPlaceholderText("Deal title..."), "Global SSO Rollout")
+    await user.type(screen.getByPlaceholderText("Company..."), "Garuda Cloud")
+    await user.click(screen.getByRole("button", { name: /Add Deal/i }))
+    expect(screen.getAllByText("Global SSO Rollout").length).toBeGreaterThanOrEqual(1)
+
+    await user.click(screen.getByRole("button", { name: /Contacts & Accounts/i }))
+    expect(screen.getByText("Hendrawan Putra")).toBeInTheDocument()
+
+    await user.click(screen.getByRole("button", { name: /Revenue Forecast/i }))
+    expect(screen.getByText("Projected ARR Velocity")).toBeInTheDocument()
   })
 })

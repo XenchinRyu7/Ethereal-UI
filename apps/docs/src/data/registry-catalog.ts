@@ -2726,6 +2726,23 @@ export default function FintechTradingDeskPage() {
 }`,
     sections: [],
   },
+  {
+    slug: "crm-pipeline",
+    title: "CRM & Deal Pipeline",
+    category: "templates",
+    subcategory: "Templates",
+    description:
+      "Full 4-view Revenue Ops & CRM workspace with interactive Kanban deal pipeline, Deal Inspector drawer, Contacts directory, Follow-up tasks, and ARR Forecast.",
+    isNew: true,
+    dependencies: ["lucide-react"],
+    sourceFile: "packages/ui/src/templates/crm-pipeline.tsx",
+    code: `import { CrmPipelineTemplate } from "@etherealui/react"
+
+export default function CrmPipelinePage() {
+  return <CrmPipelineTemplate />
+}`,
+    sections: [],
+  },
 
   // ============================================================================
   // CHARTS (Dedicated Statistical Charts category in Sidebar)
